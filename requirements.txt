@@ -1,0 +1,14 @@
+streamlit
+pydantic>=2
+pinecone-client
+openai>=1.40.0
+tiktoken
+beautifulsoup4
+html5lib
+requests
+tenacity
+pytest
+black
+ruff
+
+
