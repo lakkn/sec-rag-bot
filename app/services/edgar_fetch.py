@@ -38,12 +38,28 @@ def get_latest_10k_html(ticker: str) -> tuple[str, str]:
         row = table.find_all('tr')[1]
         ref = row.find('a', {'id': 'documentsbutton'})
         href = ref['href']
-        print(href)
     except IndexError:
         print("Nout Found")
 
     # Use href to get the HTML for the latest 10-K
+    sec_url = "https://www.sec.gov"
+    response = requests.get(sec_url + href, headers=headers)
+    response.raise_for_status()
     
+    soup = BeautifulSoup(response.text, 'html.parser')
+    table = soup.find('table', {'class': 'tableFile'})
+    try:
+        row = table.find_all('tr')[1]
+        td = row.find_all('td')[2]
+        href = td.find('a')['href']
+        href_cleaned = href[8:]
+    except IndexError:
+        print("Not Found")
+
+    response = requests.get(sec_url + href_cleaned, headers=headers)
+    response.raise_for_status()
+    
+    return response.text, sec_url + href_cleaned
 
 if __name__ == "__main__":
     get_latest_10k_html("HOOD")
